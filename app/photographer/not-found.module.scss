@@ -1,0 +1,67 @@
+.page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+}
+
+.message {
+  max-width: 560px;
+}
+
+.code {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: clamp(6rem, 20vw, 10rem);
+  font-weight: 700;
+  line-height: 0.9;
+}
+
+.title {
+  margin: 24px 0 12px;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+.description {
+  margin: 0;
+  color: var(--color-secondary-text);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+.homeLink {
+  display: inline-block;
+  margin-top: 32px;
+  padding: 14px 24px;
+  border-radius: 4px;
+  background-color: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background-color: #6f1515;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-text);
+    outline-offset: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    gap: 48px;
+  }
+}
