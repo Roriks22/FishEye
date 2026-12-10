@@ -5,6 +5,7 @@ import styles from "./MediaSort.module.scss";
 type MediaSortProps = {
   sortBy: MediaSortBy;
   onSortChange: (sortBy: MediaSortBy) => void;
+  isPending: boolean;
 };
 
 const SORT_OPTIONS: { value: MediaSortBy; label: string }[] = [
@@ -13,7 +14,11 @@ const SORT_OPTIONS: { value: MediaSortBy; label: string }[] = [
   { value: "title", label: "Titre" },
 ];
 
-export default function MediaSort({ sortBy, onSortChange }: MediaSortProps) {
+export default function MediaSort({
+  sortBy,
+  onSortChange,
+  isPending,
+}: MediaSortProps) {
   const [isSortOpen, setIsSortOpen] = useState(false);
 
   useEffect(() => {
@@ -51,6 +56,7 @@ export default function MediaSort({ sortBy, onSortChange }: MediaSortProps) {
           aria-haspopup="listbox"
           aria-expanded={isSortOpen}
           aria-labelledby="media-sort-label media-sort"
+          disabled={isPending}
           onClick={() => setIsSortOpen((open) => !open)}
         >
           <span>{currentSortLabel}</span>

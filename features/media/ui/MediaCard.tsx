@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Media } from "../types";
 import styles from "./MediaCard.module.scss";
+import { assetUrl } from "@/features/shared/lib/assetUrl";
 
 type MediaCardProps = {
   media: Media;
@@ -18,7 +19,7 @@ export default function MediaCard({ media, onOpen, onLike }: MediaCardProps) {
           onClick={onOpen}
         >
           <Image
-            src={`/assets/${media.image}`}
+            src={assetUrl(media.image)}
             alt={media.title}
             width={350}
             height={350}
@@ -42,7 +43,7 @@ export default function MediaCard({ media, onOpen, onLike }: MediaCardProps) {
           }}
         >
           <video className={styles.video} muted preload="metadata">
-            <source src={`/assets/${media.video}`} type="video/mp4" />
+            <source src={assetUrl(media.video)} type="video/mp4" />
             Votre navigateur ne prend pas en charge la vidéo.
           </video>
           <span className={styles.expandVideoButton} aria-hidden="true"></span>
@@ -60,7 +61,7 @@ export default function MediaCard({ media, onOpen, onLike }: MediaCardProps) {
             onClick={onLike}
           >
             <Image
-              src={`/assets/favorite.png`}
+              src={assetUrl("favorite.png")}
               alt="likes"
               width={21}
               height={24}

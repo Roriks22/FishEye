@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./PhotographerStats.module.scss";
+import { assetUrl } from "@/features/shared/lib/assetUrl";
 
 type PhotographerStatsProps = {
   totalLikes: number;
@@ -19,7 +20,7 @@ export default function PhotographerStats({
         {totalLikes}{" "}
         <Image
           className="favorite-noir"
-          src={`/assets/favorite-noir.png`}
+          src={assetUrl("favorite-noir.png")}
           alt="likes"
           width={21}
           height={24}

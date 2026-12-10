@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Photographer } from "../types";
 import styles from "./PhotographerCard.module.scss";
+import { assetUrl } from "@/features/shared/lib/assetUrl";
 
 type PhotographerCardProps = {
   photographer: Photographer;
@@ -18,7 +19,7 @@ export default function PhotographerCard({
       >
         <div className={styles.avatarWrapper}>
           <Image
-            src={`/assets/${photographer.portrait}`}
+            src={assetUrl(photographer.portrait)}
             alt=""
             width={200}
             height={200}

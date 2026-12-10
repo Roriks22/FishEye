@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./not-found.module.scss";
+import { assetUrl } from "@/features/shared/lib/assetUrl";
 
 export default function PhotographerNotFound() {
   return (
     <main className={styles.page}>
       <Link href="/" className={styles.logoLink} aria-label="FishEye - Accueil">
         <Image
-          src="/assets/FishEye.png"
+          src={assetUrl("FishEye.png")}
           alt="FishEye"
           width={200}
           height={50}

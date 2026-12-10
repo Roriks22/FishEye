@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import Image from "next/image";
 import type { Media } from "../types";
 import styles from "./MediaLightbox.module.scss";
+import { assetUrl } from "@/features/shared/lib/assetUrl";
 
 type MediaLightboxProps = {
   media: Media;
@@ -65,7 +66,7 @@ export default function MediaLightbox({
         <div className={styles.mediaContainer}>
           {media.image && (
             <Image
-              src={`/assets/${media.image}`}
+              src={assetUrl(media.image)}
               alt={media.title}
               width={1050}
               height={900}
@@ -74,7 +75,7 @@ export default function MediaLightbox({
           )}
           {media.video && (
             <video controls autoPlay className={styles.video}>
-              <source src={`/assets/${media.video}`} type="video/mp4" />
+              <source src={assetUrl(media.video)} type="video/mp4" />
               Votre navigateur ne prend pas en charge la vidéo.
             </video>
           )}

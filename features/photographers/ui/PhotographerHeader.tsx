@@ -3,6 +3,7 @@ import Link from "next/link";
 import ContactForm from "@/features/contact/ui/ContactForm";
 import type { Photographer } from "../types";
 import styles from "./PhotographerHeader.module.scss";
+import { assetUrl } from "@/features/shared/lib/assetUrl";
 
 type PhotographerHeaderProps = {
   photographer: Photographer;
@@ -16,7 +17,7 @@ export default function PhotographerHeader({
       <header className="siteHeader">
         <Link href="/">
           <Image
-            src={`/assets/FishEye.png`}
+            src={assetUrl("FishEye.png")}
             alt="Fisheye Home page"
             width={200}
             height={50}
@@ -39,7 +40,7 @@ export default function PhotographerHeader({
         <div className={styles.avatarContainer}>
           {photographer.portrait && (
             <Image
-              src={`/assets/${photographer.portrait}`}
+              src={assetUrl(photographer.portrait)}
               alt={photographer.name}
               width={200}
               height={200}

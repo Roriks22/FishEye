@@ -1,13 +1,13 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { likeMedia } from "@/app/photographer/[id]/actions";
-import { sortMedia } from "../lib/sortMedia";
-import type { Media, MediaSortBy } from "../types";
+import useMediaRequests from "../hooks/useMediaRequests";
+import type { Media } from "../types";
 import MediaGrid from "./MediaGrid";
 import MediaLightbox from "./MediaLightbox";
 import MediaSort from "./MediaSort";
 import styles from "./MediaGallery.module.scss";
+import RequestError from "@/features/shared/ui/RequestError";
 
 type MediaGalleryProps = {
   media: Media[];
@@ -18,12 +18,18 @@ export default function MediaGallery({
   media,
   photographerId,
 }: MediaGalleryProps) {
-  const [sortBy, setSortBy] = useState<MediaSortBy>("likes");
+  const {
+    media: sortedMedia,
+    sortBy,
+    error,
+    isPending,
+    handleSortChange,
+    handleLike,
+  } = useMediaRequests({ initialMedia: media, photographerId });
   const [selectedMediaIndex, setSelectedMediaIndex] = useState<number | null>(
     null,
   );
 
-  const sortedMedia = sortMedia(media, sortBy);
   const selectedMedia =
     selectedMediaIndex !== null ? sortedMedia[selectedMediaIndex] : null;
 
@@ -47,11 +53,16 @@ export default function MediaGallery({
 
   return (
     <section className={styles.gallery} aria-label="Galerie de médias">
-      <MediaSort sortBy={sortBy} onSortChange={setSortBy} />
+      <MediaSort
+        sortBy={sortBy}
+        onSortChange={handleSortChange}
+        isPending={isPending}
+      />
+      {error && <RequestError message={error} />}
       <MediaGrid
         media={sortedMedia}
         onSelect={setSelectedMediaIndex}
-        onLike={(mediaId) => likeMedia(mediaId, photographerId)}
+        onLike={handleLike}
       />
       {selectedMedia && (
         <MediaLightbox

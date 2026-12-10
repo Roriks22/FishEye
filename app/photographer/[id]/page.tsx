@@ -1,12 +1,12 @@
+import { Suspense } from "react";
 import { connection } from "next/server";
 import { notFound } from "next/navigation";
-import {
-  getPhotographerById,
-  getMediaByPhotographerId,
-} from "@/infrastructure/prisma/prisma-db";
+import { getPhotographerById } from "@/infrastructure/database/photographers";
+import { getMediaByPhotographerId } from "@/infrastructure/database/media";
 import MediaGallery from "@/features/media/ui/MediaGallery";
 import PhotographerHeader from "@/features/photographers/ui/PhotographerHeader";
 import PhotographerStats from "@/features/photographers/ui/PhotographerStats";
+import RequestError from "@/features/shared/ui/RequestError";
 
 type PhotographerPageProps = {
   params: Promise<{ id: string }>;
@@ -28,9 +28,7 @@ async function PhotographerContent({ id }: { id: number }) {
     return (
       <main>
         <h1>FishEye</h1>
-        <p role="alert">
-          Impossible de récupérer les informations du photographe.
-        </p>
+        <RequestError message="Impossible de récupérer les informations du photographe." />
       </main>
     );
   }
@@ -43,7 +41,7 @@ async function PhotographerContent({ id }: { id: number }) {
   return (
     <main className="pageContainer">
       <PhotographerHeader photographer={photographer} />
-      <MediaGallery media={media} photographerId={id} />
+      <MediaGallery key={photographer.id} media={media} photographerId={id} />
       <PhotographerStats
         totalLikes={media.reduce((acc, curr) => acc + curr.likes, 0)}
         dailyPrice={photographer.price}
@@ -52,9 +50,7 @@ async function PhotographerContent({ id }: { id: number }) {
   );
 }
 
-export default async function PhotographerPage({
-  params,
-}: PhotographerPageProps) {
+async function PhotographerRoute({ params }: PhotographerPageProps) {
   await connection();
 
   const { id } = await params;
@@ -65,4 +61,18 @@ export default async function PhotographerPage({
   }
 
   return <PhotographerContent id={photographerId} />;
+}
+
+export default function PhotographerPage({ params }: PhotographerPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main className="pageContainer">
+          <p role="status">Chargement du photographe...</p>
+        </main>
+      }
+    >
+      <PhotographerRoute params={params} />
+    </Suspense>
+  );
 }

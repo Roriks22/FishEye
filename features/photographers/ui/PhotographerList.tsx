@@ -1,9 +1,11 @@
 import { connection } from "next/server";
 import Image from "next/image";
 import Link from "next/link";
-import { getPhotographers } from "@/infrastructure/prisma/prisma-db";
+import { getPhotographers } from "@/infrastructure/database/photographers";
 import PhotographerCard from "./PhotographerCard";
 import styles from "./PhotographerList.module.scss";
+import { assetUrl } from "@/features/shared/lib/assetUrl";
+import RequestError from "@/features/shared/ui/RequestError";
 
 export default async function PhotographerList() {
   await connection();
@@ -12,30 +14,19 @@ export default async function PhotographerList() {
 
   try {
     photographers = await getPhotographers();
-    const ordreSouhaite = [
-      "Mimi Keel",
-      "Ellie-Rose Wilkens",
-      "Tracy Galindo",
-      "Nabeel Bradford",
-      "Rhode Dubois",
-      "Marcel Nikolic",
-    ];
-    photographers.sort((a, b) => {
-      return ordreSouhaite.indexOf(a.name) - ordreSouhaite.indexOf(b.name);
-    });
   } catch (error) {
     console.error("Erreur lors de la récupération des photographes :", error);
     return (
       <main>
         <header>
           <Image
-            src={`/assets/FishEye.png`}
+            src={assetUrl("FishEye.png")}
             alt="Fisheye Home page"
             width={200}
             height={50}
           />
         </header>
-        <p role="alert">Impossible de récupérer la liste des photographes.</p>
+        <RequestError message="Impossible de récupérer la liste des photographes." />
       </main>
     );
   }
@@ -45,7 +36,7 @@ export default async function PhotographerList() {
       <main>
         <header>
           <Image
-            src={`/assets/FishEye.png`}
+            src={assetUrl("FishEye.png")}
             alt="Fisheye Home page"
             width={200}
             height={50}
@@ -61,7 +52,7 @@ export default async function PhotographerList() {
       <header className="siteHeader">
         <Link href="/">
           <Image
-            src={`/assets/FishEye.png`}
+            src={assetUrl("FishEye.png")}
             alt="Fisheye Home page"
             width={200}
             height={50}
@@ -71,12 +62,12 @@ export default async function PhotographerList() {
       </header>
 
       <main>
-        <section
-          className={styles.grid}
-          aria-label="Listes des photographes"
-        >
+        <section className={styles.grid} aria-label="Listes des photographes">
           {photographers.map((photographer) => (
-            <PhotographerCard key={photographer.id} photographer={photographer} />
+            <PhotographerCard
+              key={photographer.id}
+              photographer={photographer}
+            />
           ))}
         </section>
       </main>
