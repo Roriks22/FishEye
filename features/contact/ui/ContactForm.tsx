@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "./ContactForm.module.scss";
 
 type ContactFormProps = {
@@ -9,6 +9,29 @@ type ContactFormProps = {
 
 export default function ContactForm({ photographerName }: ContactFormProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const triggerButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  const closeContactDialog = useCallback(() => {
+    setIsOpen(false);
+    triggerButtonRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    closeButtonRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeContactDialog();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, closeContactDialog]);
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,13 +47,14 @@ export default function ContactForm({ photographerName }: ContactFormProps) {
 
     console.log("Message de contact :", contactData);
 
-    setIsOpen(false);
+    closeContactDialog();
     event.currentTarget.reset();
   }
 
   return (
     <>
       <button
+        ref={triggerButtonRef}
         type="button"
         className={styles.triggerButton}
         onClick={() => setIsOpen(true)}
@@ -39,10 +63,7 @@ export default function ContactForm({ photographerName }: ContactFormProps) {
       </button>
 
       {isOpen && (
-        <div
-          className={styles.modalOverlay}
-          onClick={() => setIsOpen(false)}
-        >
+        <div className={styles.modalOverlay} onClick={closeContactDialog}>
           <div
             className={styles.modalContent}
             role="dialog"
@@ -56,9 +77,10 @@ export default function ContactForm({ photographerName }: ContactFormProps) {
                 <span>{photographerName}</span>
               </h1>
               <button
+                ref={closeButtonRef}
                 type="button"
                 className={styles.closeButton}
-                onClick={() => setIsOpen(false)}
+                onClick={closeContactDialog}
                 aria-label="Fermer le formulaire"
               >
                 ✕

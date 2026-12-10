@@ -59,10 +59,11 @@ Le formulaire de contact est une démonstration d’interface : il ne transmet p
 - La langue du document est déclarée en français (`lang="fr"`).
 - Les médias de la galerie ont un texte alternatif basé sur leur titre ; les champs du formulaire ont des libellés associés et sont obligatoires.
 - Plusieurs commandes disposent de noms accessibles, notamment les boutons de fermeture et de navigation de la lightbox. Les erreurs et certains états de chargement sont signalés avec des rôles ARIA adaptés.
-- La lightbox peut être fermée avec `Échap` et parcourue avec les flèches gauche et droite. Les vignettes vidéo peuvent être ouvertes au clavier.
+- La lightbox et le formulaire de contact peuvent être fermés avec `Échap`; la lightbox se parcourt avec les flèches gauche et droite. Les vignettes vidéo peuvent être ouvertes au clavier.
+- À l’ouverture du formulaire, le focus va sur le bouton de fermeture ; à la fermeture, il revient au bouton qui l’a ouvert.
 - J’ai effectué des vérifications manuelles au clavier et sur les formulaires.
 
-Ces vérifications ne constituent pas un audit complet. La gestion du focus dans les fenêtres modales et l’utilisation entièrement au clavier du menu de tri restent des points à améliorer.
+Ces vérifications ne constituent pas un audit complet. Le focus n’est pas encore piégé dans les fenêtres modales et l’utilisation entièrement au clavier du menu de tri reste à améliorer.
 
 ## Utilisation de l’intelligence artificielle
 
